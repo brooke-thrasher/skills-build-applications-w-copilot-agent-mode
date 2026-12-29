@@ -30,20 +30,21 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: React pages use the shared API client and show loading, results, empty, and error states.
+- Logic tier decision: Express routes use service functions for validation and application behavior.
+- Data tier decision: Mongoose models store the data in MongoDB and enforce required fields.
+- Activity tracking approach: Validate the user and team IDs, require positive minutes, and calculate points when creating an activity.
+- Team management approach: Require a team name and mascot; validate member IDs before saving.
+- Leaderboard approach: Sum activity points by team, sort teams by total points, and assign ranks starting at 1.
+- Workout suggestions approach: Match a user's goal or recent activity to workouts and include a reason for each suggestion.
 
 ## Test plan
 
 Record the commands you run and what each failure means.
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-- API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend`
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` - Passed 5 tests.
+- API command: `npm run test:api --prefix octofit-tracker/backend` - 4 Passed tests.
+- Backend command: `npm test --prefix octofit-tracker/backend` - Passed 9 tests. Failures indicate a backend contract or behavior problem.
+- Frontend command: `npm test --prefix octofit-tracker/frontend` - Passed 15 tests.Failures indicate a frontend page, API request, or loading/empty/error state problem.
+- Backend build command: `npm run build --prefix octofit-tracker/backend` - Passed; typeScript type-check completed with tsc --noEmit
+- Frontend build command: `npm run build --prefix octofit-tracker/frontend` - 29 modules transformed and built in 1.05s
